@@ -24,27 +24,32 @@ export default function BlogPage() {
       </section>
 
       <section className="container-bb pb-16">
-        <div className="grid gap-8 rounded-5xl border border-red bg-red p-8 shadow-glass md:grid-cols-[1.1fr_0.9fr] md:p-12">
+        <div className="card-base grid gap-8 md:grid-cols-[1.1fr_0.9fr] p-8 md:p-12 !bg-[#FAFAFA] !border-[#E5E5E5]">
           <div className="flex flex-col justify-center">
-            <span className="mb-3 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-white/80">
+            <span className="mb-4 inline-block text-[0.75rem] font-bold uppercase tracking-[0.18em] text-red">
               Featured · {featured.category}
             </span>
-            <h2 className="font-display text-2xl font-medium leading-tight text-white md:text-3xl">
+            <h2 className="text-3xl md:text-4xl font-bold leading-tight text-black">
               {featured.title}
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-white/80 md:text-base">
+            <p className="mt-4 text-body md:text-lg">
               {featured.excerpt}
             </p>
-            <div className="mt-6 flex items-center gap-4 text-xs text-white/70">
+            <div className="mt-6 flex items-center gap-4 text-xs font-semibold text-muted">
               <span>{featured.date}</span>
               <span>·</span>
               <span>{featured.readTime}</span>
             </div>
+            
+            <div className="mt-8">
+               <button className="btn-primary px-6 py-2.5 h-auto text-sm">Read Article</button>
+            </div>
           </div>
           <div className="flex items-center justify-center">
-            <div className="flex h-full w-full items-center justify-center rounded-4xl border border-white bg-white p-10 text-center">
-              <p className="font-display text-lg text-ink">
-                &ldquo;Clarity is the most underrated growth strategy.&rdquo;
+            <div className="flex h-full w-full flex-col items-center justify-center rounded-2xl bg-white p-10 text-center shadow-sm border border-[#E5E5E5]">
+              <div className="mb-4 text-4xl text-red">❝</div>
+              <p className="card-heading italic text-black leading-relaxed">
+                Clarity is the most underrated growth strategy.
               </p>
             </div>
           </div>

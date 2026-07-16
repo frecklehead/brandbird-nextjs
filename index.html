@@ -1,0 +1,1848 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brand Bird Agency — Nest. Hatch. Fly.</title>
+  <meta name="description"
+    content="Where brands take flight. Strategic digital marketing that transforms potential into powerful presence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ─── RESET ─────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html,
+    body {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #fff;
+      background: #050505;
+      cursor: none;
+    }
+
+    /* ─── CURSOR ─────────────────────────────────────── */
+    .cursor {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e50913;
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: width .15s, height .15s, background .15s;
+      mix-blend-mode: screen;
+    }
+
+    .cursor-ring {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .4);
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%, -50%);
+    }
+
+    a:hover~.cursor,
+    button:hover~.cursor {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* ─── NAV ────────────────────────────────────────── */
+    #mainNav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 28px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background .4s, backdrop-filter .4s;
+    }
+
+    #mainNav.scrolled {
+      background: rgba(5, 5, 5, .72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -.3px;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo svg {
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .6);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-cta {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #fff;
+      background: #e50913;
+      padding: 12px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(229, 9, 19, .45);
+    }
+
+    @media (max-width: 992px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* ─── HERO BACKGROUND (from brandbird-cleaned-v2) ── */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: #050505;
+      isolation: isolate;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 32%),
+        linear-gradient(180deg, rgba(255, 255, 255, .08) 0%, rgba(255, 255, 255, .01) 40%, rgba(5, 5, 5, .55) 100%);
+    }
+
+    /* Extra darkening so text reads clearly */
+    .hero-overlay-dark {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(ellipse 70% 60% at 50% 60%, rgba(5, 5, 5, .3) 0%, rgba(5, 5, 5, .6) 100%);
+    }
+
+    .cloud-field {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      overflow: hidden;
+      pointer-events: none;
+      background: linear-gradient(180deg,
+          rgba(255, 255, 255, .42),
+          rgba(255, 255, 255, .05) 35%,
+          rgba(255, 255, 255, 0));
+    }
+
+    .cloud {
+      position: absolute;
+      display: block;
+      width: var(--w);
+      height: var(--h);
+      left: var(--x);
+      top: var(--y);
+      opacity: var(--o);
+      filter: blur(var(--b));
+      animation: cloudDrift var(--d) linear infinite;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .82);
+      box-shadow:
+        36px 10px 42px rgba(255, 255, 255, .78),
+        92px 0 58px rgba(255, 255, 255, .68),
+        150px 18px 56px rgba(255, 255, 255, .58);
+    }
+
+    .cloud::after {
+      transform: translate(56px, 18px) scale(.72);
+      opacity: .65;
+    }
+
+    @keyframes cloudDrift {
+      from {
+        transform: translateX(-12vw);
+      }
+
+      to {
+        transform: translateX(112vw);
+      }
+    }
+
+    /* Ambient bird video (the blue/natural bird from the assets) */
+    .ambient-birds {
+      position: absolute;
+      inset: 0;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 4;
+      opacity: .42;
+    }
+
+    .ambient-birds video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    /* ─── HERO CONTENT ─────────────────────────────── */
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 24px;
+      padding-top: 80px;
+      /* nav offset */
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .55);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+      opacity: 0;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      width: 36px;
+      height: 1px;
+      background: rgba(255, 255, 255, .3);
+    }
+
+    /* The perch: invisible target where the bird lands */
+    /* Positioned just above the headline */
+    .bird-perch {
+      position: absolute;
+      /* will be set by JS after headline is measured */
+      left: 50%;
+      top: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .18);
+      opacity: 0;
+      z-index: 9;
+      pointer-events: none;
+      transition: opacity 600ms ease 1000ms;
+    }
+
+    body.bird-landed .bird-perch {
+      opacity: 1;
+    }
+
+    /* The animated bird sprite — removed (was the red SVG bird) */
+    /* We use ONLY the video ambient-birds asset */
+
+    .hero-headline-wrap {
+      position: relative;
+    }
+
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(52px, 7.5vw, 112px);
+      font-weight: 900;
+      line-height: .95;
+      letter-spacing: -.03em;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .hero-headline .line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-headline .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(70px);
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: #e50913;
+    }
+
+    .hero-tagline {
+      font-size: clamp(13px, 1.4vw, 18px);
+      font-weight: 300;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .55);
+      margin-bottom: 56px;
+      opacity: 0;
+    }
+
+    .hero-tagline strong {
+      color: rgba(255, 255, 255, .9);
+      font-weight: 600;
+      letter-spacing: .18em;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+    }
+
+    .btn-hero-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #e50913;
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .btn-hero-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(229, 9, 19, .45);
+    }
+
+    .btn-hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(255, 255, 255, .3);
+      color: rgba(255, 255, 255, .85);
+      padding: 16px 36px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: border-color .2s, color .2s;
+    }
+
+    .btn-hero-secondary:hover {
+      border-color: rgba(255, 255, 255, .7);
+      color: #fff;
+    }
+
+    /* Ratings row */
+    .hero-trust {
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      opacity: 0;
+      white-space: nowrap;
+    }
+
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .45);
+    }
+
+    .trust-score {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .trust-divider {
+      width: 1px;
+      height: 40px;
+      background: rgba(255, 255, 255, .15);
+    }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      right: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .35);
+      opacity: 0;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, rgba(229, 9, 19, .8), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scaleY(1)
+      }
+
+      50% {
+        opacity: .4;
+        transform: scaleY(.6)
+      }
+    }
+
+    /* ─── TICKER ────────────────────────────────────── */
+    .ticker-wrap {
+      background: #e50913;
+      overflow: hidden;
+      padding: 16px 0;
+      position: relative;
+      z-index: 20;
+    }
+
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 28s linear infinite;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 36px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .ticker-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .5);
+      flex-shrink: 0;
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* ─── SECTIONS SHARED ───────────────────────────── */
+    :root {
+      --canvas: #0a0906;
+      --ink: #fff5e8;
+      --flame: #e50913;
+      --teal: #2bbab2;
+      --muted: rgba(255, 245, 232, .45);
+      --border: rgba(255, 245, 232, .08);
+    }
+
+    section {
+      padding: 140px 60px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--flame);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 4.5vw, 64px);
+      font-weight: 900;
+      letter-spacing: -.02em;
+      line-height: 1.0;
+      color: var(--ink);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--flame);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(44px);
+    }
+
+    /* ─── PHASES ─────────────────────────────────────── */
+    #phases {
+      background: #0d0b09;
+    }
+
+    .phases-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: end;
+      margin-bottom: 80px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .phase-card {
+      padding: 56px 44px;
+      background: #0d0b09;
+      position: relative;
+      overflow: hidden;
+      transition: background .3s;
+    }
+
+    .phase-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--flame);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .5s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .phase-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .phase-card:hover {
+      background: #161210;
+    }
+
+    .phase-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 100px;
+      font-weight: 900;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 245, 232, .07);
+      line-height: 1;
+      margin-bottom: 28px;
+      display: block;
+    }
+
+    .phase-tag {
+      display: inline-block;
+      background: var(--flame);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .phase-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 16px;
+      letter-spacing: -.01em;
+    }
+
+    .phase-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    /* ─── STATS ──────────────────────────────────────── */
+    #stats {
+      background: #e50913;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      padding: 80px 60px;
+      align-items: center;
+    }
+
+    .stats-text .label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .6);
+      margin-bottom: 24px;
+    }
+
+    .stats-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.0;
+      letter-spacing: -.02em;
+    }
+
+    .stats-headline em {
+      font-style: italic;
+      color: rgba(5, 5, 5, .35);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(255, 255, 255, .15);
+    }
+
+    .stat-cell {
+      padding: 24px 20px;
+      background: #e50913;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 3.5vw, 48px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .stat-num .a {
+      color: rgba(5, 5, 5, .4);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: rgba(255, 255, 255, .65);
+      line-height: 1.5;
+    }
+
+    /* ─── SERVICES ───────────────────────────────────── */
+    #services {
+      background: #0a0906;
+    }
+
+    .services-header {
+      margin-bottom: 60px;
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 72px 1fr auto auto;
+      align-items: center;
+      gap: 40px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: padding .3s;
+    }
+
+    .service-row::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      background: rgba(229, 9, 19, .07);
+      transition: width .4s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .service-row:hover::before {
+      width: 100%;
+    }
+
+    .service-row>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-idx {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      color: rgba(255, 245, 232, .25);
+    }
+
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px, 2.5vw, 34px);
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--ink);
+      transition: color .3s;
+    }
+
+    .service-row:hover .service-name {
+      color: var(--flame);
+    }
+
+    .service-price {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: right;
+      min-width: 160px;
+    }
+
+    .service-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s, border-color .2s, transform .3s;
+    }
+
+    .service-row:hover .service-arrow {
+      background: var(--flame);
+      border-color: var(--flame);
+      transform: rotate(45deg);
+    }
+
+    .service-row:hover .service-arrow svg {
+      stroke: white;
+    }
+
+    .service-arrow svg {
+      transition: stroke .2s;
+    }
+
+    /* ─── CASE STUDIES ───────────────────────────────── */
+    #work {
+      background: #0d0b09;
+    }
+
+    .work-header {
+      margin-bottom: 72px;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .case-card {
+      padding: 60px 52px;
+      background: #0d0b09;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background .3s;
+    }
+
+    .case-card:hover {
+      background: #141210;
+    }
+
+    .case-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .case-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px, 2.2vw, 32px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      letter-spacing: -.01em;
+      margin-bottom: 40px;
+    }
+
+    .case-metrics {
+      display: flex;
+      gap: 48px;
+      margin-bottom: 36px;
+    }
+
+    .metric-val {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3vw, 44px);
+      font-weight: 900;
+      color: var(--ink);
+      display: block;
+      line-height: 1;
+    }
+
+    .metric-val .a {
+      color: var(--flame);
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .case-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255, 245, 232, .4);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 245, 232, .12);
+      padding-bottom: 4px;
+      transition: color .2s, border-color .2s;
+    }
+
+    .case-link:hover {
+      color: var(--flame);
+      border-color: var(--flame);
+    }
+
+    .case-card-large {
+      grid-column: 1 / -1;
+    }
+
+    /* ─── TEAM ───────────────────────────────────────── */
+    #team {
+      background: #0a0906;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      max-width: 700px;
+    }
+
+    .team-card {
+      padding: 52px 44px;
+      background: #0a0906;
+      transition: background .3s;
+    }
+
+    .team-card:hover {
+      background: #141210;
+    }
+
+    .team-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--flame);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 28px;
+    }
+
+    .team-role {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--flame);
+      margin-bottom: 8px;
+    }
+
+    .team-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .team-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ─── PARTNERS ───────────────────────────────────── */
+    #partners {
+      background: #0d0b09;
+      padding: 100px 60px;
+    }
+
+    .partners-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .partners-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .partner-pill {
+      padding: 12px 28px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: border-color .2s, color .2s;
+    }
+
+    .partner-pill:hover {
+      border-color: var(--flame);
+      color: var(--flame);
+    }
+
+    /* ─── CTA ────────────────────────────────────────── */
+    #cta {
+      background: #0a0906;
+      text-align: center;
+      padding: 180px 60px;
+    }
+
+    .cta-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(229, 9, 19, .1), transparent 70%);
+      pointer-events: none;
+    }
+
+    #cta {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 8vw, 110px);
+      font-weight: 900;
+      letter-spacing: -.03em;
+      line-height: .95;
+      color: var(--ink);
+      margin-bottom: 60px;
+    }
+
+    .cta-headline em {
+      font-style: italic;
+      color: var(--flame);
+    }
+
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--flame);
+      color: #fff;
+      padding: 20px 44px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .btn-cta-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 48px rgba(229, 9, 19, .4);
+    }
+
+    .btn-cta-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--border);
+      color: rgba(255, 245, 232, .7);
+      padding: 20px 44px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color .2s, color .2s;
+    }
+
+    .btn-cta-outline:hover {
+      border-color: rgba(255, 245, 232, .4);
+      color: var(--ink);
+    }
+
+    .cta-contact {
+      margin-top: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-item .lbl {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .contact-item .val {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* ─── FOOTER ────────────────────────────────────── */
+    footer {
+      background: #050505;
+      padding: 48px 60px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .footer-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--flame);
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(255, 245, 232, .2);
+    }
+
+    /* ─── MOBILE ─────────────────────────────────────── */
+    @media (max-width: 768px) {
+      #mainNav {
+        padding: 20px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      section {
+        padding: 80px 20px;
+      }
+
+      .phases-grid,
+      .work-grid,
+      .team-grid,
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #stats {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .phases-header {
+        grid-template-columns: 1fr;
+      }
+
+      .service-row {
+        grid-template-columns: 1fr auto;
+      }
+
+      .service-idx,
+      .service-price {
+        display: none;
+      }
+
+      .hero-trust {
+        display: none;
+      }
+
+      #cta {
+        padding: 100px 20px;
+      }
+
+      footer {
+        padding: 32px 20px;
+        flex-direction: column;
+      }
+
+      #partners {
+        padding: 64px 20px;
+      }
+
+      .case-card-large {
+        grid-column: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .cloud,
+      .scroll-line {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <a href="#" class="nav-logo">
+      <img src="/logos/Brand Bird.svg" alt="Brand Bird Logo" height="32" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#phases">Approach</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#team">Team</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">Take Flight →</a>
+  </nav>
+
+  <!-- ════════════════════ HERO ════════════════════ -->
+  <section class="hero" aria-label="Brand Bird hero">
+
+    <!-- Background video from brandbird-cleaned-v2 -->
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata">
+      <source src="https://plugin-assets.open-design.ai/plugins/layered-depth/bg-video_xsmysw-f9ba1c.mp4"
+        type="video/mp4">
+    </video>
+
+    <div class="hero-overlay"></div>
+    <div class="hero-overlay-dark"></div>
+
+    <!-- Clouds from brandbird-cleaned-v2 -->
+    <div class="cloud-field" aria-hidden="true">
+      <span class="cloud" style="--x:-12vw;--y:6vh;--w:220px;--h:64px;--o:.45;--b:10px;--d:58s"></span>
+      <span class="cloud" style="--x:18vw;--y:28vh;--w:310px;--h:88px;--o:.28;--b:14px;--d:72s"></span>
+      <span class="cloud" style="--x:52vw;--y:18vh;--w:260px;--h:78px;--o:.34;--b:12px;--d:66s"></span>
+      <span class="cloud" style="--x:72vw;--y:58vh;--w:300px;--h:90px;--o:.22;--b:16px;--d:78s"></span>
+    </div>
+
+    <!-- Ambient bird videos (the real bird from the assets — NOT the SVG red bird) -->
+    <div class="ambient-birds" aria-hidden="true">
+      <video data-bird="enter" muted playsinline preload="auto">
+        <source src="https://plugin-assets.open-design.ai/plugins/layered-depth/bird-entrada_e72qt7-102269.webm"
+          type="video/webm">
+      </video>
+      <video data-bird="idle1" muted playsinline preload="auto">
+        <source src="https://plugin-assets.open-design.ai/plugins/layered-depth/bird-idle_fzjami-a7d50b.webm"
+          type="video/webm">
+      </video>
+      <video data-bird="idle2" muted playsinline preload="auto">
+        <source src="https://plugin-assets.open-design.ai/plugins/layered-depth/bird-idle2_rajmgo-a2bfbb.webm"
+          type="video/webm">
+      </video>
+      <video data-bird="leave" muted playsinline preload="auto">
+        <source src="https://plugin-assets.open-design.ai/plugins/layered-depth/bird-saida_ifroz1-4ad3cb.webm"
+          type="video/webm">
+      </video>
+    </div>
+
+    <!-- Hero text content -->
+    <div class="hero-content">
+      <div class="hero-eyebrow" id="heroEyebrow">
+        Digital Marketing Agency · Est. 2019
+      </div>
+
+      <!-- The headline. The bird perch sits just above this -->
+      <div class="hero-headline-wrap" id="headlineWrap">
+        <!-- Perch bar — bird lands here (above the text) -->
+        <div class="bird-perch" id="birdPerch"></div>
+
+        <h1 class="hero-headline" id="heroHeadline">
+          <span class="line">
+            <span class="word">Your</span>&nbsp;<span class="word">Brand</span>
+          </span>
+          <span class="line">
+            <span class="word">Deserves</span>&nbsp;<span class="word"><em>Wings.</em></span>
+          </span>
+        </h1>
+
+        <p class="hero-tagline" id="heroTagline">
+          <strong>Nest.</strong>&nbsp;&nbsp;<strong>Hatch.</strong>&nbsp;&nbsp;<strong>Fly.</strong>
+        </p>
+      </div>
+
+      <div class="hero-actions" id="heroActions">
+        <a href="#cta" class="btn-hero-primary">
+          Schedule Free Consultation
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 7h10M8 3l4 4-4 4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="#work" class="btn-hero-secondary">View Our Work</a>
+      </div>
+
+      <!-- Trust scores -->
+      <div class="hero-trust" id="heroTrust">
+        <div class="trust-item">
+          <span class="trust-score">4.9</span>
+          Trustpilot
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-score">4.9</span>
+          Google
+        </div>
+        <div class="trust-divider"></div>
+        <div class="trust-item">
+          <span class="trust-score">5.0</span>
+          Clutch
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint" id="scrollHint">
+      <div class="scroll-line"></div>
+      Scroll
+    </div>
+
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="ticker-dot"></span>Website Development</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Digital Marketing</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>SEO Optimization</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Meta Ads</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Business Consultation</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Brand Strategy</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Content Creation</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Podcast Studio</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Website Development</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Digital Marketing</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>SEO Optimization</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Meta Ads</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Business Consultation</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Brand Strategy</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Content Creation</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Podcast Studio</span>
+    </div>
+  </div>
+
+  <!-- ════════════════ PHASES ════════════════ -->
+  <section id="phases">
+    <div class="phases-header reveal">
+      <div>
+        <span class="section-label">Our Approach</span>
+        <h2 class="section-title">Three phases.<br>One transformation.</h2>
+      </div>
+      <p style="font-size:15px;line-height:1.75;color:var(--muted);max-width:340px;align-self:flex-end;">A proven
+        framework that takes every brand from foundational clarity to confident flight.</p>
+    </div>
+    <div class="phases-grid">
+      <div class="phase-card reveal">
+        <span class="phase-num">01</span>
+        <div class="phase-tag">Nest</div>
+        <h3 class="phase-name">Foundation &amp; Strategy</h3>
+        <p class="phase-desc">Deep market research, competitor analysis, and strategic planning that sets you apart
+          before a single rupee is spent on ads.</p>
+      </div>
+      <div class="phase-card reveal">
+        <span class="phase-num">02</span>
+        <div class="phase-tag">Hatch</div>
+        <h3 class="phase-name">Creation &amp; Development</h3>
+        <p class="phase-desc">Creative campaigns, content development, and digital presence optimization — crafted to
+          convert curiosity into conviction.</p>
+      </div>
+      <div class="phase-card reveal">
+        <span class="phase-num">03</span>
+        <div class="phase-tag">Fly</div>
+        <h3 class="phase-name">Launch &amp; Scale</h3>
+        <p class="phase-desc">Campaign execution, performance monitoring, and continuous optimization for growth. We
+          don't stop until the numbers tell a story worth telling.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ STATS ════════════════ -->
+  <section id="stats">
+    <div class="stats-text reveal">
+      <div class="label">By the numbers</div>
+      <h2 class="stats-headline">Results that speak<br><em>louder</em> than promises.</h2>
+    </div>
+    <div class="stats-grid reveal">
+      <div class="stat-cell">
+        <span class="stat-num"><span class="count" data-target="2463">0</span><span class="a">+</span></span>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num"><span class="count" data-target="556">0</span><span class="a">+</span></span>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num"><span class="count" data-target="6">0</span><span class="a">+</span></span>
+        <div class="stat-label">Years in Flight</div>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-num"><span class="count" data-target="5">0</span></span>
+        <div class="stat-label">Countries Served</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ SERVICES ════════════════ -->
+  <section id="services">
+    <div class="services-header reveal">
+      <span class="section-label">What we do</span>
+      <h2 class="section-title">Services built<br>to <em>elevate.</em></h2>
+    </div>
+    <div>
+      <div class="service-row reveal">
+        <span class="service-idx">01</span>
+        <span class="service-name">Website Development</span>
+        <span class="service-price">From Rs. 15,000</span>
+        <div class="service-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"
+            stroke="rgba(255,245,232,.4)" stroke-width="1.5">
+            <path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg></div>
+      </div>
+      <div class="service-row reveal">
+        <span class="service-idx">02</span>
+        <span class="service-name">Digital Marketing</span>
+        <span class="service-price">From Rs. 20,000</span>
+        <div class="service-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"
+            stroke="rgba(255,245,232,.4)" stroke-width="1.5">
+            <path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg></div>
+      </div>
+      <div class="service-row reveal">
+        <span class="service-idx">03</span>
+        <span class="service-name">SEO Optimization</span>
+        <span class="service-price">From Rs. 40,000</span>
+        <div class="service-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"
+            stroke="rgba(255,245,232,.4)" stroke-width="1.5">
+            <path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg></div>
+      </div>
+      <div class="service-row reveal">
+        <span class="service-idx">04</span>
+        <span class="service-name">Business Consultation</span>
+        <span class="service-price">Rs. 2,500 / session</span>
+        <div class="service-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"
+            stroke="rgba(255,245,232,.4)" stroke-width="1.5">
+            <path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg></div>
+      </div>
+      <div class="service-row reveal">
+        <span class="service-idx">05</span>
+        <span class="service-name">Meta Ads Masterclass</span>
+        <span class="service-price">Rs. 1,999</span>
+        <div class="service-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"
+            stroke="rgba(255,245,232,.4)" stroke-width="1.5">
+            <path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg></div>
+      </div>
+      <div class="service-row reveal">
+        <span class="service-idx">06</span>
+        <span class="service-name">Podcast / Shoot Studio</span>
+        <span class="service-price">Rs. 2,500 / hour</span>
+        <div class="service-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"
+            stroke="rgba(255,245,232,.4)" stroke-width="1.5">
+            <path d="M2 7h10M8 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ CASE STUDIES ════════════════ -->
+  <section id="work">
+    <div class="work-header reveal">
+      <span class="section-label">Case Studies</span>
+      <h2 class="section-title">The proof is in<br><em>the flight path.</em></h2>
+    </div>
+    <div class="work-grid">
+      <div class="case-card reveal">
+        <div style="height: 220px; margin: -60px -52px 40px -52px; overflow: hidden;">
+          <img src="/images/case_wom_1782568873364.png" alt="WoM Holdings Case Study" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <span class="case-tag">B2B Lead Generation · WoM Holdings</span>
+        <h3 class="case-title">$82 in ad spend.<br>$9,400 in revenue.</h3>
+        <div class="case-metrics">
+          <div><span class="metric-val">92<span class="a">.46×</span></span>
+            <div class="metric-label">ROAS</div>
+          </div>
+          <div><span class="metric-val">$82</span>
+            <div class="metric-label">Ad Spend</div>
+          </div>
+        </div>
+        <a href="#" class="case-link">Read Case Study →</a>
+      </div>
+      <div class="case-card reveal">
+        <div style="height: 220px; margin: -60px -52px 40px -52px; overflow: hidden;">
+          <img src="/images/case_oldtown_1782568885280.png" alt="Oldtown Food Case Study" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <span class="case-tag">Restaurant Marketing · Oldtown Food</span>
+        <h3 class="case-title">Rs. 1.65L spent.<br>Rs. 52L monthly revenue.</h3>
+        <div class="case-metrics">
+          <div><span class="metric-val">1112<span class="a">%</span></span>
+            <div class="metric-label">ROI</div>
+          </div>
+          <div><span class="metric-val">2,579</span>
+            <div class="metric-label">Conversations</div>
+          </div>
+        </div>
+        <a href="#" class="case-link">Read Case Study →</a>
+      </div>
+      <div class="case-card case-card-large reveal">
+        <div style="height: 340px; margin: -60px -52px 40px -52px; overflow: hidden;">
+          <img src="/images/case_medanta_1782568898284.png" alt="Medanta Hospital Case Study" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" />
+        </div>
+        <span class="case-tag">Healthcare Marketing · Medanta Hospital</span>
+        <h3 class="case-title" style="font-size:clamp(24px,3.5vw,48px);">Trust-first marketing that generated<br><em
+            style="font-style:italic;color:var(--flame)">NPR 1.1–4.1 Crore</em> in revenue.</h3>
+        <div class="case-metrics" style="margin-top:36px;">
+          <div><span class="metric-val">15,710</span>
+            <div class="metric-label">Conversations</div>
+          </div>
+          <div><span class="metric-val">1,100<span class="a">+</span></span>
+            <div class="metric-label">Conversions</div>
+          </div>
+          <div><span class="metric-val">NPR 4<span class="a">Cr+</span></span>
+            <div class="metric-label">Peak Revenue</div>
+          </div>
+        </div>
+        <a href="#" class="case-link" style="margin-top:32px;display:inline-flex;">Read Case Study →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ TEAM ════════════════ -->
+  <section id="team">
+    <div style="margin-bottom:64px;" class="reveal">
+      <span class="section-label">The Flight Crew</span>
+      <h2 class="section-title">Built by people<br>who've <em>flown before.</em></h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar">SC</div>
+        <div class="team-role">CEO &amp; Co-Founder</div>
+        <h3 class="team-name">Sagar Chhetri</h3>
+        <p class="team-desc">Visionary leader driving BrandBird's growth and innovation since 2019.</p>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-avatar" style="background:var(--teal)">RG</div>
+        <div class="team-role">Creative Head &amp; Co-Founder</div>
+        <h3 class="team-name">Rajesh Ghimire</h3>
+        <p class="team-desc">Heads creative direction and design excellence that makes brands unforgettable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ PARTNERS ════════════════ -->
+  <section id="partners">
+    <div class="partners-label reveal">Flight Formation Partners</div>
+    <div class="partners-grid reveal">
+      <div class="partner-pill">NTCS — Technology / AI</div>
+      <div class="partner-pill">SSIT — Education</div>
+      <div class="partner-pill">WoM Holdings — Brand Expansion</div>
+      <div class="partner-pill">Chotkari &amp; Samacharpati — Media</div>
+      <div class="partner-pill">Saubhagya Construction — Real Estate</div>
+      <div class="partner-pill">Pana Production — Video</div>
+    </div>
+  </section>
+
+  <!-- ════════════════ CTA ════════════════ -->
+  <section id="cta">
+    <div class="cta-glow"></div>
+    <span class="section-label reveal" style="display:block;text-align:center;margin-bottom:28px;">Ready to take
+      flight?</span>
+    <h2 class="cta-headline reveal">Let's write your<br>brand's <em>story.</em></h2>
+    <div class="cta-actions reveal">
+      <a href="tel:+9779821812699" class="btn-cta-primary">
+        Schedule Free Consultation
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </a>
+      <a href="mailto:brandbirdagency@gmail.com" class="btn-cta-outline">Email the Nest</a>
+    </div>
+    <div class="cta-contact reveal">
+      <div class="contact-item">
+        <span class="lbl">Direct Line</span>
+        <span class="val">+977-9821812699</span>
+      </div>
+      <div style="width:1px;height:44px;background:var(--border);"></div>
+      <div class="contact-item">
+        <span class="lbl">Email</span>
+        <span class="val">brandbirdagency@gmail.com</span>
+      </div>
+      <div style="width:1px;height:44px;background:var(--border);"></div>
+      <div class="contact-item">
+        <span class="lbl">Response Time</span>
+        <span class="val">Within 3–6 hours</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-logo">
+        <img src="/logos/Brand Bird.svg" alt="Brand Bird Logo" height="24" style="vertical-align:middle;" />
+      </div>
+      <div class="footer-sub">Nest · Hatch · Fly — Est. 2019</div>
+    </div>
+    <nav class="footer-links">
+      <a href="#phases">Approach</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#team">Team</a>
+      <a href="#">Privacy</a>
+    </nav>
+    <div class="footer-copy">© 2025 Brand Bird Pvt. Ltd. All rights reserved.</div>
+  </footer>
+
+  <script>
+    (() => {
+      /* ── CURSOR ── */
+      const cursor = document.getElementById('cursor');
+      const ring = document.getElementById('cursorRing');
+      let mx = 0, my = 0, rx = 0, ry = 0;
+      document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+      (function raf() { rx += (mx - rx) * .1; ry += (my - ry) * .1; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(raf); })();
+
+      document.querySelectorAll('a,button,.service-row,.phase-card,.case-card,.partner-pill').forEach(el => {
+        el.addEventListener('mouseenter', () => { cursor.style.width = '22px'; cursor.style.height = '22px'; cursor.style.background = '#2bbab2'; });
+        el.addEventListener('mouseleave', () => { cursor.style.width = '10px'; cursor.style.height = '10px'; cursor.style.background = '#e50913'; });
+      });
+
+      /* ── AMBIENT BIRD SYSTEM (verbatim from brandbird-cleaned-v2, untouched) ── */
+      const videos = Object.fromEntries(
+        [...document.querySelectorAll('[data-bird]')].map(v => [v.dataset.bird, v])
+      );
+
+      const setVisibleBird = state => {
+        Object.entries(videos).forEach(([key, v]) => {
+          v.style.display = key === state ? 'block' : 'none';
+        });
+      };
+
+      const playVideo = name => {
+        const v = videos[name]; if (!v) return;
+        setVisibleBird(name);
+        try { v.currentTime = 0; } catch (e) { }
+        const go = () => v.play().catch(() => { });
+        if (v.readyState >= 2) go(); else v.addEventListener('canplay', go, { once: true });
+      };
+
+      Object.values(videos).forEach(v => v.load());
+      videos.enter?.addEventListener('ended', () => playVideo('idle1'));
+      videos.idle1?.addEventListener('ended', () => playVideo('idle2'));
+      videos.idle2?.addEventListener('ended', () => playVideo('idle1'));
+      videos.leave?.addEventListener('ended', () => setVisibleBird('hidden'));
+      playVideo('enter');
+
+      /* ── POSITION AMBIENT BIRD ABOVE THE HEADLINE ── */
+      /* The ambient-birds div is position:absolute inside .hero.
+         We reposition it so the bird (which occupies full canvas) appears
+         centred horizontally and vertically aligned to land just above
+         the headline text. We do this by offsetting the container top. */
+      function positionBirdAboveHeadline() {
+        const wrap = document.getElementById('headlineWrap');
+        const heroEl = document.querySelector('.hero');
+        const ambEl = document.querySelector('.ambient-birds');
+        if (!wrap || !heroEl || !ambEl) return;
+
+        const heroRect = heroEl.getBoundingClientRect();
+        const wrapRect = wrap.getBoundingClientRect();
+
+        /* We want the bird (roughly 40% from top of the video frame)
+           to sit just above the headline. Shift the container up so the
+           bird's bottom aligns with the top of the headline wrap. */
+        const headlineTopRelHero = wrapRect.top - heroRect.top;
+        /* We want bird bottom to sit closely on the text */
+        const framePct = 0.40;
+        const targetTop = headlineTopRelHero - 10;
+        const offset = targetTop - heroRect.height * framePct;
+
+        ambEl.style.top = offset + 'px';
+        ambEl.style.height = heroRect.height + 'px';
+
+        /* Also position the perch bar */
+        const perch = document.getElementById('birdPerch');
+        if (perch) {
+          /* Place perch just above the headline */
+          perch.style.top = '-4px';
+          perch.style.left = '50%';
+          perch.style.transform = 'translateX(-50%)';
+        }
+      }
+
+      /* Run after fonts/layout settle */
+      window.addEventListener('load', () => {
+        positionBirdAboveHeadline();
+        /* Trigger bird-landed class at the same timing as original */
+        setTimeout(() => {
+          document.body.classList.add('bird-landed');
+        }, 450);
+      });
+      window.addEventListener('resize', positionBirdAboveHeadline);
+
+      /* ── NAV SCROLL EFFECT ── */
+      const nav = document.getElementById('mainNav');
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+      }, { passive: true });
+
+      /* ── GSAP SCROLL ANIMATIONS ── */
+      gsap.registerPlugin(ScrollTrigger);
+
+      /* Hero entrance sequence */
+      const words = document.querySelectorAll('.hero-headline .word');
+      gsap.to(words, {
+        opacity: 1, y: 0, duration: 1.1, stagger: .09,
+        ease: 'expo.out', delay: .35
+      });
+      gsap.to('#heroEyebrow', { opacity: 1, y: 0, duration: .8, delay: .2, ease: 'power3.out' });
+      gsap.to('#heroTagline', { opacity: 1, duration: .7, delay: 1.0, ease: 'power2.out' });
+      gsap.to('#heroActions', { opacity: 1, y: 0, duration: .8, delay: 1.2, ease: 'power3.out' });
+      gsap.to('#heroTrust', { opacity: 1, duration: .6, delay: 1.5, ease: 'power2.out' });
+      gsap.to('#scrollHint', { opacity: 1, duration: .6, delay: 1.8, ease: 'power2.out' });
+
+      /* Scroll reveals */
+      document.querySelectorAll('.reveal').forEach(el => {
+        gsap.to(el, {
+          opacity: 1, y: 0, duration: .9, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+        });
+      });
+
+      /* Counters */
+      document.querySelectorAll('.count').forEach(el => {
+        const target = +el.dataset.target;
+        ScrollTrigger.create({
+          trigger: el, start: 'top 80%', once: true,
+          onEnter: () => {
+            gsap.to({ v: 0 }, {
+              v: target, duration: 1.8, ease: 'power2.out',
+              onUpdate: function () { el.textContent = Math.round(this.targets()[0].v).toLocaleString(); }
+            });
+          }
+        });
+      });
+
+      /* Service rows stagger */
+      gsap.from('.service-row', {
+        x: -30, opacity: 0, duration: .7, stagger: .07, ease: 'power2.out',
+        scrollTrigger: { trigger: '#services', start: 'top 70%', once: true }
+      });
+
+      /* Phase cards */
+      gsap.from('.phase-card', {
+        y: 50, opacity: 0, duration: .8, stagger: .1, ease: 'power3.out',
+        scrollTrigger: { trigger: '.phases-grid', start: 'top 75%', once: true }
+      });
+
+      /* Case cards */
+      gsap.from('.case-card', {
+        y: 40, opacity: 0, duration: .8, stagger: .12, ease: 'power3.out',
+        scrollTrigger: { trigger: '.work-grid', start: 'top 80%', once: true }
+      });
+
+      /* Partner pills */
+      gsap.from('.partner-pill', {
+        scale: .88, opacity: 0, duration: .5, stagger: .06, ease: 'back.out(1.5)',
+        scrollTrigger: { trigger: '.partners-grid', start: 'top 85%', once: true }
+      });
+
+      /* Stat cells */
+      gsap.from('.stat-cell', {
+        y: 30, opacity: 0, duration: .6, stagger: .08, ease: 'power2.out',
+        scrollTrigger: { trigger: '.stats-grid', start: 'top 80%', once: true }
+      });
+
+      /* Team cards */
+      gsap.from('.team-card', {
+        scale: .95, opacity: 0, duration: .7, stagger: .12, ease: 'back.out(1.2)',
+        scrollTrigger: { trigger: '.team-grid', start: 'top 80%', once: true }
+      });
+
+    })();
+  </script>
+
+</body>
+
+</html>

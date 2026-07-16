@@ -1,102 +1,139 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap");
-
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-fraunces: "Fraunces", ui-serif, Georgia, serif;
-  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
-}
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 7%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
 
-html {
-  scroll-behavior: smooth;
-}
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
 
-body {
-  background-color: #FFFFFF;
-  color: #1A1A1A;
-  overflow-x: hidden;
-}
+    --primary: 3 76% 56%;
+    --primary-foreground: 0 0% 100%;
 
-::selection {
-  background: #E50913;
-  color: #FFFFFF;
-}
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 3 76% 56%;
 
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #FFFFFF;
-}
-::-webkit-scrollbar-thumb {
-  background: #E50913;
-  border-radius: 999px;
-}
+    --muted: 0 0% 33%;
+    --muted-foreground: 0 0% 33%;
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    --accent: 3 76% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 3 76% 56%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 3 76% 56%;
+
+    --radius: 1rem;
+  }
+  
+  .dark {
+    /* Enforce white background everywhere even if dark mode is active */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 3 76% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 3 76% 56%;
+    --muted: 0 0% 33%;
+    --muted-foreground: 0 0% 33%;
+    --accent: 3 76% 56%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 3 76% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 3 76% 56%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-foreground;
   }
 }
 
-.eyebrow {
-  font-family: var(--font-inter);
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: #E50913;
-}
+@layer components {
+  /* Utility for hero heading */
+  .hero-heading {
+    @apply text-[28px] md:text-[36px] lg:text-[52px] font-bold leading-tight;
+  }
+  
+  /* Utility for section heading */
+  .section-heading {
+    @apply text-[28px] md:text-[36px] lg:text-[48px] font-bold leading-tight;
+  }
 
-.glass {
-  background: #FFFFFF;
-  border: 1px solid rgba(229, 9, 19, 0.15);
-}
+  /* Utility for card heading */
+  .card-heading {
+    @apply text-[24px] font-semibold;
+  }
 
-.glass-red {
-  background: #E50913;
-  border: 1px solid #E50913;
-  color: #FFFFFF;
-}
+  /* Typography */
+  .text-body {
+    @apply text-[16px] md:text-[18px] text-[#555555];
+  }
+  
+  .text-small {
+    @apply text-[14px] text-[#555555];
+  }
 
-.glass-dark {
-  background: #E50913;
-  border: 1px solid #E50913;
-}
+  /* Cards */
+  .card-base {
+    @apply bg-white border border-[#E5E5E5] rounded-2xl p-8 transition-all duration-300 ease-out;
+  }
+  .card-base:hover {
+    @apply -translate-y-[6px] shadow-[0_8px_30px_rgb(0,0,0,0.08)];
+  }
 
-.noise::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--noise-image, none);
-  pointer-events: none;
-}
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-[#E53935] text-white rounded-[14px] px-8 h-[52px] font-semibold transition-all duration-300 ease-out shadow-sm hover:bg-[#C62828];
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center bg-white text-[#E53935] border border-[#E53935] rounded-[14px] px-8 h-[52px] font-semibold transition-all duration-300 ease-out hover:bg-[#E53935] hover:text-white;
+  }
 
-.card-3d {
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-.text-balance {
-  text-wrap: balance;
-}
-
-.container-bb {
-  max-width: 1280px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-}
-
-@media (min-width: 768px) {
+  /* Layout */
+  .section-padding {
+    @apply py-24;
+  }
+  
   .container-bb {
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
+    @apply w-full max-w-7xl mx-auto px-5;
+  }
+  
+  @keyframes draw-path {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .animate-draw-path {
+    animation: draw-path 1.5s ease forwards;
   }
 }

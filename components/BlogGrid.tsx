@@ -19,10 +19,10 @@ export default function BlogGrid({ posts }: { posts: BlogPost[] }) {
           <button
             key={cat}
             onClick={() => setActive(cat)}
-            className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+            className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-all border ${
               active === cat
-                ? "bg-red text-cream"
-                : "glass text-ink/70 hover:text-red"
+                ? "bg-red text-white border-red shadow-sm"
+                : "bg-white text-black border-[#E5E5E5] hover:border-red hover:text-red hover:shadow-sm"
             }`}
           >
             {cat}

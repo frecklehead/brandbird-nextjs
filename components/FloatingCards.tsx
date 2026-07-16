@@ -66,10 +66,10 @@ export default function FloatingCards() {
         <div
           key={card.label}
           data-float-card
-          className={`card-3d absolute w-40 rounded-3xl border px-5 py-6 text-sm font-medium shadow-glass-lg md:w-48 ${
+          className={`card-base absolute w-40 p-5 text-sm font-semibold md:w-48 ${
             card.tone === "dark" || card.tone === "red"
-              ? "border-red bg-red text-white"
-              : "border-red/15 bg-white text-ink"
+              ? "!border-red !bg-red !text-white shadow-soft"
+              : ""
           }`}
           style={{
             left: card.x,

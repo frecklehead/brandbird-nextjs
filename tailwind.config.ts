@@ -1,61 +1,101 @@
 import type { Config } from "tailwindcss";
 
-const config: Config = {
-  content: [
-    "./app/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-  ],
-  theme: {
-    extend: {
-      colors: {
-        cream: "#FFFFFF",
-        "cream-deep": "#FFFFFF",
-        white: "#FFFFFF",
-        red: {
-          DEFAULT: "#E50913",
-          deep: "#B80710",
-          soft: "#E5091320",
-        },
-        ink: "#1A1A1A",
-        muted: "#8A4A4A",
-      },
-      fontFamily: {
-        display: ["var(--font-fraunces)", "serif"],
-        body: ["var(--font-inter)", "sans-serif"],
-      },
-      backgroundImage: {
-        "grain": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E\")",
-      },
-      boxShadow: {
-        glass: "0 8px 32px rgba(229, 9, 19, 0.08)",
-        "glass-lg": "0 20px 60px rgba(229, 9, 19, 0.12)",
-      },
-      borderRadius: {
-        "4xl": "2rem",
-        "5xl": "2.5rem",
-      },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0px) rotate(var(--r, 0deg))" },
-          "50%": { transform: "translateY(-14px) rotate(var(--r, 0deg))" },
-        },
-        blob: {
-          "0%, 100%": { transform: "translate(0,0) scale(1)" },
-          "33%": { transform: "translate(30px,-40px) scale(1.08)" },
-          "66%": { transform: "translate(-20px,20px) scale(0.94)" },
+export default {
+	darkMode: ["class"],
+	content: [
+		"./pages/**/*.{ts,tsx}",
+		"./components/**/*.{ts,tsx}",
+		"./app/**/*.{ts,tsx}",
+		"./src/**/*.{ts,tsx}",
+	],
+	prefix: "",
+	theme: {
+		container: {
+			center: true,
+			padding: '20px',
+			screens: {
+				'2xl': '1280px'
+			}
+		},
+		extend: {
+            colors: {
+				border: '#E5E5E5',
+				input: '#E5E5E5',
+				ring: '#E53935',
+				background: '#FFFFFF',
+				foreground: '#111111',
+                red: {
+                    DEFAULT: '#E53935',
+                    dark: '#C62828',
+                    light: '#FFEBEE',
+                },
+                ink: '#111111',
+                muted: '#555555',
+				primary: {
+					DEFAULT: '#E53935',
+					foreground: '#FFFFFF'
+				},
+				secondary: {
+					DEFAULT: '#FFFFFF',
+					foreground: '#E53935'
+				},
+				destructive: {
+					DEFAULT: '#E53935',
+					foreground: '#FFFFFF'
+				},
+				accent: {
+					DEFAULT: '#E53935',
+					foreground: '#FFFFFF'
+				},
+				popover: {
+					DEFAULT: '#FFFFFF',
+					foreground: '#111111'
+				},
+				card: {
+					DEFAULT: '#FFFFFF',
+					foreground: '#111111'
+				},
+                white: '#FFFFFF',
+                black: '#111111'
+			},
+			borderRadius: {
+				lg: '16px',
+				md: '14px',
+				sm: '8px',
+                '2xl': '24px',
+                '3xl': '32px',
+                '4xl': '40px',
+			},
+            maxWidth: {
+                '7xl': '1280px',
+            },
+			keyframes: {
+				'accordion-down': {
+					from: { height: '0' },
+					to: { height: 'var(--radix-accordion-content-height)' }
+				},
+				'accordion-up': {
+					from: { height: 'var(--radix-accordion-content-height)' },
+					to: { height: '0' }
+				},
+        'draw-path': {
+          to: { strokeDashoffset: '0' }
         },
         marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-      },
-      animation: {
-        float: "float 6s ease-in-out infinite",
-        blob: "blob 14s ease-in-out infinite",
-        marquee: "marquee 28s linear infinite",
-      },
-    },
-  },
-  plugins: [],
-};
-export default config;
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' }
+        }
+			},
+			animation: {
+				'accordion-down': 'accordion-down 0.2s ease-out',
+				'accordion-up': 'accordion-up 0.2s ease-out',
+        'draw-path': 'draw-path 1.5s ease forwards',
+        marquee: 'marquee 25s linear infinite'
+			}
+		}
+	},
+	plugins: [
+		require("tailwindcss-animate"),
+		require("@tailwindcss/typography")
+	],
+} satisfies Config;

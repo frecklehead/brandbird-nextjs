@@ -12,7 +12,7 @@ import BlogCard from "@/components/BlogCard";
 import ApproachSection from "@/components/ApproachSection";
 import StatsSection from "@/components/StatsSection";
 import ServicesListSection from "@/components/ServicesListSection";
-import WorkSection from "@/components/WorkSection";
+
 import TeamSection from "@/components/TeamSection";
 import PartnersSection from "@/components/PartnersSection";
 import CTASection from "@/components/CTASection";
@@ -99,7 +99,7 @@ export default function HomePage() {
       <HeroSection />
       <MarqueeStrip />
 
-  
+
       {/* Approach — from index.html */}
       <ApproachSection
         eyebrow="Our Approach"
@@ -121,38 +121,40 @@ export default function HomePage() {
           <>
             Results that speak
             <br />
-            <em className="italic text-white/50">louder</em> than promises.
+            <em className="italic text-red">louder</em> than promises.
           </>
         }
         stats={STATS}
       />
 
       {/* Featured Services (cards) */}
-      <section className="container-bb py-20 md:py-28">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading
-            eyebrow="Featured Services"
-            title="Everything your brand needs to move."
-          />
-          <Link
-            href="/services"
-            className="text-sm font-semibold text-red hover:underline"
-          >
-            View all services →
-          </Link>
+      <section className="section-padding bg-white">
+        <div className="container-bb">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading
+              eyebrow="Featured Services"
+              title="Everything your brand needs to move."
+            />
+            <Link
+              href="/services"
+              className="text-sm font-semibold text-red hover:underline"
+            >
+              View all services →
+            </Link>
+          </div>
+          <AnimatedSection className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {services.slice(0, 6).map((s) => (
+              <ServiceCard key={s.slug} service={s} />
+            ))}
+          </AnimatedSection>
         </div>
-        <AnimatedSection className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.slice(0, 6).map((s) => (
-            <ServiceCard key={s.slug} service={s} />
-          ))}
-        </AnimatedSection>
       </section>
 
       {/* Services list with pricing — from index.html */}
       <ServicesListSection />
 
       {/* Completed Projects Preview */}
-      <section className="bg-white py-20 md:py-28">
+      <section className="section-padding bg-white">
         <div className="container-bb">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
@@ -174,45 +176,46 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Case studies — from index.html */}
-      <WorkSection />
+
 
       {/* Website Packages Preview */}
-      <section className="container-bb py-20 md:py-28">
-        <SectionHeading
-          eyebrow="Website Packages"
-          title="A website tier for every stage."
-          align="center"
-        />
-        <AnimatedSection className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {websitePackages.map((pkg) => (
-            <PricingCard key={pkg.name} pkg={pkg} />
-          ))}
-        </AnimatedSection>
-        <div className="mt-10 text-center">
-          <Link
-            href="/website-packages"
-            className="text-sm font-semibold text-red hover:underline"
-          >
-            Compare full details →
-          </Link>
+      <section className="section-padding bg-white">
+        <div className="container-bb">
+          <SectionHeading
+            eyebrow="Website Packages"
+            title="A website tier for every stage."
+            align="center"
+          />
+          <AnimatedSection className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {websitePackages.map((pkg) => (
+              <PricingCard key={pkg.name} pkg={pkg} />
+            ))}
+          </AnimatedSection>
+          <div className="mt-12 text-center">
+            <Link
+              href="/website-packages"
+              className="text-sm font-semibold text-red hover:underline"
+            >
+              Compare full details →
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* Marketing & Branding Packages Preview */}
-      <section className="bg-white py-20 md:py-28">
+      <section className="section-padding bg-white">
         <div className="container-bb">
           <SectionHeading
             eyebrow="Marketing & Branding Packages"
             title="Systems that keep your brand growing."
             align="center"
           />
-          <AnimatedSection className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <AnimatedSection className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {marketingPackages.map((pkg) => (
               <PricingCard key={pkg.name} pkg={pkg} />
             ))}
           </AnimatedSection>
-          <div className="mt-10 text-center">
+          <div className="mt-12 text-center">
             <Link
               href="/marketing-packages"
               className="text-sm font-semibold text-red hover:underline"
@@ -224,14 +227,14 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-20 md:py-28">
+      <section className="section-padding bg-white">
         <div className="container-bb">
           <SectionHeading
             eyebrow="Testimonials"
             title="What partners say after launch."
           />
         </div>
-        <div className="container-bb mt-12 flex gap-6 overflow-x-auto pb-4 [scrollbar-width:none]">
+        <div className="container-bb mt-12 flex gap-8 overflow-x-auto pb-4 [scrollbar-width:none]">
           {testimonials.map((t) => (
             <TestimonialCard key={t.name} t={t} />
           ))}
@@ -239,21 +242,23 @@ export default function HomePage() {
       </section>
 
       {/* Blog Preview */}
-      <section className="container-bb py-20 md:py-28">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading
-            eyebrow="From the Blog"
-            title="Notes on brand, growth, and systems."
-          />
-          <Link href="/blog" className="text-sm font-semibold text-red hover:underline">
-            Read the blog →
-          </Link>
+      <section className="section-padding bg-white">
+        <div className="container-bb">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading
+              eyebrow="From the Blog"
+              title="Notes on brand, growth, and systems."
+            />
+            <Link href="/blog" className="text-sm font-semibold text-red hover:underline">
+              Read the blog →
+            </Link>
+          </div>
+          <AnimatedSection className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {blogPosts.slice(0, 3).map((post) => (
+              <BlogCard key={post.slug} post={post} />
+            ))}
+          </AnimatedSection>
         </div>
-        <AnimatedSection className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {blogPosts.slice(0, 3).map((post) => (
-            <BlogCard key={post.slug} post={post} />
-          ))}
-        </AnimatedSection>
       </section>
 
       {/* Team — from index.html */}

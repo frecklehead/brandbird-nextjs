@@ -1,138 +1,114 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import Link from "next/link";
-import WhatsAppButton from "./WhatsAppButton";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 
 export default function HeroSection() {
-  const rootRef = useRef<HTMLElement>(null);
+  const [email, setEmail] = useState("");
+  const router = useRouter();
 
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-
-    const ctx = gsap.context(() => {
-      const words = root.querySelectorAll("[data-hero-word]");
-      gsap.set(words, { opacity: 0, y: 70 });
-      gsap.set(
-        ["[data-hero-eyebrow]", "[data-hero-tagline]", "[data-hero-actions]", "[data-hero-trust]"],
-        { opacity: 0, y: 20 }
-      );
-
-      gsap.to(words, {
-        opacity: 1,
-        y: 0,
-        duration: 1.1,
-        stagger: 0.09,
-        ease: "expo.out",
-        delay: 0.35,
-      });
-      gsap.to("[data-hero-eyebrow]", { opacity: 1, y: 0, duration: 0.8, delay: 0.2, ease: "power3.out" });
-      gsap.to("[data-hero-tagline]", { opacity: 1, y: 0, duration: 0.7, delay: 1.0, ease: "power2.out" });
-      gsap.to("[data-hero-actions]", { opacity: 1, y: 0, duration: 0.8, delay: 1.2, ease: "power3.out" });
-      gsap.to("[data-hero-trust]", { opacity: 1, y: 0, duration: 0.6, delay: 1.5, ease: "power2.out" });
-    }, root);
-
-    return () => ctx.revert();
-  }, []);
+  const handleTakeFlight = () => {
+    router.push('/contact');
+  };
 
   return (
-    <section
-      ref={rootRef}
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-white pb-20 pt-32 md:pb-28 md:pt-40"
-      aria-label="Brand Bird hero"
-    >
-      <video
-        className="absolute inset-0 h-full w-full object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster="/pexels-jan-van-der-wolf-11680885-35640031.jpg"
-      >
-        <source src="/hero.mp4" type="video/mp4" />
-      </video>
-      {/* Flat white wash for readable text — no gradient */}
-      <div aria-hidden className="absolute inset-0 bg-white/75" />
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-32 lg:pt-40 bg-transparent">
+      {/* Content — no card wrapper, content breathes openly */}
+      <div className="relative z-20 max-w-7xl mx-auto px-5 w-full">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Left Content */}
+          <div className="text-left space-y-10">
+            <div className="space-y-4">
+              <div>
+                <span className="inline-block px-4 py-2 bg-red-light text-red font-semibold rounded-full text-xs uppercase tracking-wider">
+                  Where brands take flight
+                </span>
+              </div>
 
-      <div className="container-bb relative z-10 mx-auto flex flex-col items-center text-center">
-        <p
-          data-hero-eyebrow
-          className="mb-5 flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted"
-        >
-          <span className="hidden h-px w-9 bg-red sm:block" />
-          Digital Marketing Agency · Est. 2019
-          <span className="hidden h-px w-9 bg-red sm:block" />
-        </p>
+              <h1 className="hero-heading">
+                <span className="text-black">Your Brand<br />Deserves </span>
+                <span className="text-red">Wings</span>
+              </h1>
 
-        <h1 className="font-display text-[clamp(3.25rem,7.5vw,7rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-ink">
-          <span className="block overflow-hidden">
-            <span data-hero-word className="inline-block">Your</span>
-            &nbsp;
-            <span data-hero-word className="inline-block">Brand</span>
-          </span>
-          <span className="block overflow-hidden">
-            <span data-hero-word className="inline-block">Deserves</span>
-            &nbsp;
-            <span data-hero-word className="inline-block italic text-red">Wings.</span>
-          </span>
-        </h1>
-
-        <p
-          data-hero-tagline
-          className="mt-6 text-[clamp(0.8rem,1.4vw,1.125rem)] font-light uppercase tracking-[0.32em] text-muted"
-        >
-          <strong className="font-semibold tracking-[0.18em] text-ink">Nest.</strong>
-          &nbsp;&nbsp;
-          <strong className="font-semibold tracking-[0.18em] text-ink">Hatch.</strong>
-          &nbsp;&nbsp;
-          <strong className="font-semibold tracking-[0.18em] text-ink">Fly.</strong>
-        </p>
-
-        <div data-hero-actions className="mt-12 flex flex-wrap items-center justify-center gap-4">
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 rounded bg-red px-9 py-4 text-sm font-bold tracking-wide text-white transition-transform duration-200 hover:-translate-y-0.5"
-          >
-            Schedule Free Consultation
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
-              <path
-                d="M2 7h10M8 3l4 4-4 4"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 rounded border border-red bg-white px-9 py-4 text-sm font-medium text-ink transition-colors hover:bg-red hover:text-white"
-          >
-            View Our Work
-          </Link>
-          <WhatsAppButton className="!rounded px-6 py-3.5" />
-        </div>
-
-        <div
-          data-hero-trust
-          className="mt-16 flex flex-wrap items-center justify-center gap-8 md:gap-10"
-        >
-          {[
-            { score: "4.9", label: "Trustpilot" },
-            { score: "4.9", label: "Google" },
-            { score: "5.0", label: "Clutch" },
-          ].map((item, i) => (
-            <div key={item.label} className="flex items-center gap-8 md:gap-10">
-              {i > 0 && <span className="hidden h-10 w-px bg-red sm:block" aria-hidden />}
-              <div className="flex flex-col items-center gap-1 text-[11px] uppercase tracking-[0.08em] text-muted">
-                <span className="font-display text-[22px] font-bold text-ink">{item.score}</span>
-                {item.label}
+              <div className="relative inline-block sm:whitespace-nowrap text-2xl sm:text-4xl font-semibold tracking-tight">
+                <span className="text-black">Nest.</span>
+                <span className="text-red mx-2">Hatch.</span>
+                <span className="text-black">Fly.</span>
+                <div className="absolute -bottom-2 left-0 w-full h-3 overflow-visible pointer-events-none">
+                  <svg viewBox="0 0 100 10" preserveAspectRatio="none" className="w-full h-full">
+                    <path
+                      d="M1 5 Q 50 10, 99 5"
+                      fill="none"
+                      stroke="#E53935"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                      pathLength="1"
+                      className="animate-draw-path"
+                      style={{
+                        strokeDasharray: '1',
+                        strokeDashoffset: '1',
+                        animation: 'draw-path 1.5s ease forwards 0.5s'
+                      }}
+                    />
+                  </svg>
+                </div>
               </div>
             </div>
-          ))}
+
+            <p className="text-body max-w-lg leading-relaxed">
+              From humble beginnings to soaring heights. We help brands spread their wings
+              through strategic marketing that transforms potential into powerful presence.
+            </p>
+
+            {/* Email Input and CTA */}
+            <div className="flex flex-col sm:flex-row gap-4 max-w-lg">
+              <input
+                type="text"
+                placeholder="Enter your business links"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                className="flex-1 px-6 h-[52px] bg-white border border-[#E5E5E5] rounded-[14px] text-black text-body placeholder:text-muted focus:outline-none focus:border-red focus:ring-1 focus:ring-red transition-all duration-300"
+              />
+              <button
+                onClick={handleTakeFlight}
+                className="btn-primary flex-shrink-0"
+              >
+                Take Flight
+              </button>
+            </div>
+            
+            <div className="pt-2">
+              <button
+                onClick={() => router.push('/services')}
+                className="btn-secondary w-full sm:w-auto"
+              >
+                View Services
+              </button>
+            </div>
+
+            {/* Trust Indicators — subtle */}
+            <div className="flex flex-wrap items-center gap-6 text-small pt-4">
+              <div className="flex items-center gap-1.5">
+                <span className="text-red">★</span>
+                <span>Trustpilot</span>
+                <span className="font-semibold text-black">4.9</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className="text-red font-semibold">G</span>
+                <span>Google</span>
+                <span className="font-semibold text-black">4.9</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className="text-red">★</span>
+                <span>Clutch</span>
+                <span className="font-semibold text-black">5.0</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right side — open for 3D birds */}
+          <div className="hidden lg:block" />
         </div>
       </div>
     </section>

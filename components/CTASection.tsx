@@ -4,28 +4,28 @@ import WhatsAppButton from "./WhatsAppButton";
 
 export default function CTASection() {
   return (
-    <section className="relative overflow-hidden bg-red py-24 md:py-36">
+    <section className="relative overflow-hidden bg-[#FAFAFA] section-padding">
       <AnimatedSection className="container-bb relative z-10 text-center">
-        <p className="mb-7 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-white/80">
+        <p className="mb-6 text-sm font-bold uppercase tracking-widest text-red">
           Ready to take flight?
         </p>
-        <h2 className="font-display text-[clamp(3rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-white">
+        <h2 className="hero-heading text-black">
           Let&apos;s write your
           <br />
-          brand&apos;s <em className="italic text-white/70">story.</em>
+          brand&apos;s <em className="italic text-red">story.</em>
         </h2>
 
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-12 flex flex-wrap items-center justify-center gap-6">
           <a
             href="tel:+9779821812699"
-            className="inline-flex items-center gap-3 rounded bg-white px-11 py-5 text-[15px] font-bold text-red transition-transform duration-200 hover:-translate-y-0.5"
+            className="btn-primary gap-3"
           >
             Schedule Free Consultation
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
               <path
                 d="M3 8h10M9 4l4 4-4 4"
                 stroke="currentColor"
-                strokeWidth="1.5"
+                strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
@@ -33,46 +33,45 @@ export default function CTASection() {
           </a>
           <a
             href="mailto:brandbirdagency@gmail.com"
-            className="inline-flex items-center gap-3 rounded border border-white bg-transparent px-11 py-5 text-[15px] font-medium text-white transition-colors hover:bg-white hover:text-red"
+            className="btn-secondary gap-3"
           >
             Email the Nest
           </a>
           <WhatsAppButton
-            className="!rounded px-8 py-4 !bg-white !text-red hover:!bg-white"
             variant="solid"
           />
         </div>
 
         <div className="mt-16 flex flex-wrap items-center justify-center gap-8 md:gap-11">
           <div className="flex flex-col gap-1">
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/70">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted">
               Direct Line
             </span>
-            <a href="tel:+9779821812699" className="text-base font-semibold text-white">
+            <a href="tel:+9779821812699" className="text-base font-semibold text-black hover:text-red transition-colors">
               +977-9821812699
             </a>
           </div>
-          <span className="hidden h-11 w-px bg-white md:block" aria-hidden />
+          <span className="hidden h-11 w-px bg-[#E5E5E5] md:block" aria-hidden />
           <div className="flex flex-col gap-1">
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/70">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted">
               Email
             </span>
             <a
               href="mailto:brandbirdagency@gmail.com"
-              className="text-base font-semibold text-white"
+              className="text-base font-semibold text-black hover:text-red transition-colors"
             >
               brandbirdagency@gmail.com
             </a>
           </div>
-          <span className="hidden h-11 w-px bg-white md:block" aria-hidden />
+          <span className="hidden h-11 w-px bg-[#E5E5E5] md:block" aria-hidden />
           <div className="flex flex-col gap-1">
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/70">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted">
               Response Time
             </span>
-            <span className="text-base font-semibold text-white">Within 3–6 hours</span>
+            <span className="text-base font-semibold text-black">Within 3–6 hours</span>
           </div>
-          <span className="hidden h-11 w-px bg-white md:block" aria-hidden />
-          <Link href="/contact" className="text-sm font-semibold text-white underline-offset-4 hover:underline">
+          <span className="hidden h-11 w-px bg-[#E5E5E5] md:block" aria-hidden />
+          <Link href="/contact" className="text-sm font-semibold text-red underline-offset-4 hover:underline">
             Contact page →
           </Link>
         </div>

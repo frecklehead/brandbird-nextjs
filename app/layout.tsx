@@ -3,11 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { WhatsAppFloating } from "@/components/WhatsAppButton";
-
-// Fraunces (display) & Inter (body) are loaded via CSS `@import` in
-// globals.css so the production build never depends on a build-time fetch
-// to Google Fonts. They're exposed as --font-fraunces / --font-inter, which
-// tailwind.config.ts maps to font-display / font-body.
+import { ThreeDBackground } from "@/components/ThreeDBackground";
 
 export const metadata: Metadata = {
   title: "Brand Bird Agency — Nest. Hatch. Fly.",
@@ -35,12 +31,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="font-body antialiased">
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
-        <WhatsAppFloating />
+    <html lang="en" className="light">
+      <body className="antialiased bg-white text-black relative selection:bg-red/20 selection:text-red">
+        <ThreeDBackground />
+        <div className="relative z-10">
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+          <WhatsAppFloating />
+        </div>
       </body>
     </html>
   );
