@@ -8,8 +8,6 @@ import WhatsAppButton from "./WhatsAppButton";
 const LINKS = [
   { href: "/projects", label: "Projects" },
   { href: "/services", label: "Services" },
-  { href: "/website-packages", label: "Website Packages" },
-  { href: "/marketing-packages", label: "Marketing Packages" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];

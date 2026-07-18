@@ -31,7 +31,7 @@ export default function HeroSection() {
                 <span className="text-red">Wings</span>
               </h1>
 
-              <div className="relative inline-block sm:whitespace-nowrap text-2xl sm:text-4xl font-semibold tracking-tight">
+              <div className="relative inline-block sm:whitespace-nowrap text-xl sm:text-3xl lg:text-4xl font-semibold tracking-tight">
                 <span className="text-black">Nest.</span>
                 <span className="text-red mx-2">Hatch.</span>
                 <span className="text-black">Fly.</span>
@@ -78,33 +78,6 @@ export default function HeroSection() {
               </button>
             </div>
             
-            <div className="pt-2">
-              <button
-                onClick={() => router.push('/services')}
-                className="btn-secondary w-full sm:w-auto"
-              >
-                View Services
-              </button>
-            </div>
-
-            {/* Trust Indicators — subtle */}
-            <div className="flex flex-wrap items-center gap-6 text-small pt-4">
-              <div className="flex items-center gap-1.5">
-                <span className="text-red">★</span>
-                <span>Trustpilot</span>
-                <span className="font-semibold text-black">4.9</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-red font-semibold">G</span>
-                <span>Google</span>
-                <span className="font-semibold text-black">4.9</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-red">★</span>
-                <span>Clutch</span>
-                <span className="font-semibold text-black">5.0</span>
-              </div>
-            </div>
           </div>
 
           {/* Right side — open for 3D birds */}

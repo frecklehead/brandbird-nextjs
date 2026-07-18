@@ -6,19 +6,18 @@ import AnimatedSection from "@/components/AnimatedSection";
 import GlassCard from "@/components/GlassCard";
 import ServiceCard from "@/components/ServiceCard";
 import ProjectCard from "@/components/ProjectCard";
-import PricingCard from "@/components/PricingCard";
 import TestimonialCard from "@/components/TestimonialCard";
 import BlogCard from "@/components/BlogCard";
 import ApproachSection from "@/components/ApproachSection";
 import StatsSection from "@/components/StatsSection";
 import ServicesListSection from "@/components/ServicesListSection";
+import WhyBrandBirdSection from "@/components/WhyBrandBirdSection";
 
 import TeamSection from "@/components/TeamSection";
 import PartnersSection from "@/components/PartnersSection";
 import CTASection from "@/components/CTASection";
 import { services } from "@/data/services";
 import { projects } from "@/data/projects";
-import { websitePackages, marketingPackages } from "@/data/packages";
 import { testimonials } from "@/data/testimonials";
 import { blogPosts } from "@/data/blogs";
 
@@ -132,8 +131,8 @@ export default function HomePage() {
         <div className="container-bb">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
-              eyebrow="Featured Services"
-              title="Everything your brand needs to move."
+              title="What We Build"
+              description="We engineer intelligent products, automate operations, and transform ambitious ideas into scalable technology."
             />
             <Link
               href="/services"
@@ -178,53 +177,7 @@ export default function HomePage() {
 
 
 
-      {/* Website Packages Preview */}
-      <section className="section-padding bg-white">
-        <div className="container-bb">
-          <SectionHeading
-            eyebrow="Website Packages"
-            title="A website tier for every stage."
-            align="center"
-          />
-          <AnimatedSection className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {websitePackages.map((pkg) => (
-              <PricingCard key={pkg.name} pkg={pkg} />
-            ))}
-          </AnimatedSection>
-          <div className="mt-12 text-center">
-            <Link
-              href="/website-packages"
-              className="text-sm font-semibold text-red hover:underline"
-            >
-              Compare full details →
-            </Link>
-          </div>
-        </div>
-      </section>
 
-      {/* Marketing & Branding Packages Preview */}
-      <section className="section-padding bg-white">
-        <div className="container-bb">
-          <SectionHeading
-            eyebrow="Marketing & Branding Packages"
-            title="Systems that keep your brand growing."
-            align="center"
-          />
-          <AnimatedSection className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {marketingPackages.map((pkg) => (
-              <PricingCard key={pkg.name} pkg={pkg} />
-            ))}
-          </AnimatedSection>
-          <div className="mt-12 text-center">
-            <Link
-              href="/marketing-packages"
-              className="text-sm font-semibold text-red hover:underline"
-            >
-              Compare full details →
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* Testimonials */}
       <section className="section-padding bg-white">
@@ -277,6 +230,7 @@ export default function HomePage() {
       {/* Partners — from index.html */}
       <PartnersSection partners={PARTNERS} />
 
+      <WhyBrandBirdSection />
       <CTASection />
     </>
   );

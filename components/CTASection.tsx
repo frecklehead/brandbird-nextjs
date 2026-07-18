@@ -7,20 +7,23 @@ export default function CTASection() {
     <section className="relative overflow-hidden bg-[#FAFAFA] section-padding">
       <AnimatedSection className="container-bb relative z-10 text-center">
         <p className="mb-6 text-sm font-bold uppercase tracking-widest text-red">
-          Ready to take flight?
+          Ready to build the next intelligent product?
         </p>
         <h2 className="hero-heading text-black">
-          Let&apos;s write your
+          Let&apos;s engineer your
           <br />
-          brand&apos;s <em className="italic text-red">story.</em>
+          <em className="italic text-red">future.</em>
         </h2>
+        <p className="mt-6 max-w-2xl mx-auto text-body">
+          Whether you&apos;re launching a startup, modernizing enterprise operations, or exploring AI opportunities, BrandBird partners with you from concept to deployment.
+        </p>
 
         <div className="mt-12 flex flex-wrap items-center justify-center gap-6">
           <a
             href="tel:+9779821812699"
             className="btn-primary gap-3"
           >
-            Schedule Free Consultation
+            Start Your Innovation Journey
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
               <path
                 d="M3 8h10M9 4l4 4-4 4"

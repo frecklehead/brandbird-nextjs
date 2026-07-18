@@ -30,9 +30,9 @@ export default function ServiceCard({ service }: { service: Service }) {
         ))}
       </ul>
       <WhatsAppButton
-        label="Inquire"
+        label="Explore"
         variant="outline"
-        className="mt-8 w-full"
+        className="mt-8 w-full group-hover:bg-red group-hover:text-white transition-colors duration-300"
       />
     </div>
   );

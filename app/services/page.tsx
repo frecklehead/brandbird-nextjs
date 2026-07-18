@@ -6,9 +6,9 @@ import CTASection from "@/components/CTASection";
 import { services } from "@/data/services";
 
 export const metadata: Metadata = {
-  title: "Services | Brandbird",
+  title: "Innovation Capabilities | BrandBird",
   description:
-    "Website design, branding, marketing, automation, and dashboard development services from Brandbird.",
+    "BrandBird is an AI Innovation Studio that designs intelligent systems, builds AI-powered products, automates businesses, and creates scalable digital solutions.",
 };
 
 export default function ServicesPage() {
@@ -16,9 +16,9 @@ export default function ServicesPage() {
     <>
       <section className="container-bb pb-16 pt-32 md:pt-44">
         <SectionHeading
-          eyebrow="Services"
-          title="Every capability your brand system needs."
-          description="From first landing page to full internal dashboards — Brandbird covers the full stack of a growing brand."
+          eyebrow="Capabilities"
+          title="Technology that scales with your ambition."
+          description="From custom AI solutions to enterprise automation, we build intelligent systems for modern organizations."
         />
       </section>
 
